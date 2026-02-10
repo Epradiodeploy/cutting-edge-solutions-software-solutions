@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cutting edge solutions Software Solutions</title>
+    <title>Our Services | IT & Digital Solutions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* --- CSS VARIABLES & RESET --- */
+        /* --- General Reset & Typography --- */
         :root {
-            --primary-blue: #0056b3;      /* Deep Royal Blue */
-            --secondary-blue: #004494;    /* Darker Blue for Hover */
-            --accent-blue: #4dabf7;       /* Lighter Blue for Accents */
-            --bg-light: #f8fbff;          /* Very Light Blue Tint */
-            --white: #ffffff;
-            --text-dark: #1f2937;
-            --text-grey: #4b5563;
+            --primary-color: #2563eb; /* Royal Blue */
+            --secondary-color: #1e293b; /* Dark Slate */
+            --accent-color: #3b82f6; /* Lighter Blue */
+            --bg-color: #f8fafc; /* Very Light Grey */
+            --card-bg: #ffffff;
+            --text-color: #475569;
+            --heading-color: #0f172a;
         }
 
         * {
@@ -25,357 +25,217 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--text-dark);
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
-            background-color: var(--white);
         }
 
-        a { text-decoration: none; }
-        ul { list-style: none; }
-
-        /* --- NAVIGATION --- */
-        .navbar {
-            background-color: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            padding: 1rem 5%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* --- LOGO STYLING --- */
-        .logo img {
-            height: 50px; /* Adjust height as needed */
-            width: auto;
-            /* Filter to turn the black PNG into your Primary Blue (#0056b3) */
-            filter: brightness(0) saturate(100%) invert(16%) sepia(86%) saturate(3665%) hue-rotate(207deg) brightness(89%) contrast(101%);
-        }
-
-        .nav-links a {
-            margin-left: 2rem;
-            font-weight: 600;
-            color: var(--text-grey);
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover { color: var(--primary-blue); }
-
-        .btn-nav {
-            background-color: var(--primary-blue);
-            color: var(--white) !important;
-            padding: 0.5rem 1.2rem;
-            border-radius: 5px;
-        }
-
-        .btn-nav:hover { background-color: var(--secondary-blue); }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #003366 100%);
-            color: var(--white);
-            padding: 5rem 5%;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            opacity: 0.9;
-        }
-
-        .btn-cta {
-            background-color: var(--white);
-            color: var(--primary-blue);
-            padding: 1rem 2rem;
-            font-weight: 700;
-            border-radius: 50px;
-            transition: transform 0.2s;
-            display: inline-block;
-        }
-
-        .btn-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        /* --- MAIN SERVICES SECTION --- */
-        .services-section {
-            padding: 5rem 5%;
-            background-color: var(--bg-light);
-        }
-
-        .section-header {
+        header {
             text-align: center;
             margin-bottom: 4rem;
         }
 
-        .section-header h2 {
-            font-size: 2.2rem;
-            color: var(--primary-blue);
-            margin-bottom: 10px;
+        header h1 {
+            color: var(--heading-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
 
-        .section-header p {
-            color: var(--text-grey);
+        header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-color);
         }
 
+        /* --- Grid System --- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
 
+        /* --- Service Cards --- */
         .service-card {
-            background: var(--white);
-            padding: 2.5rem;
+            background: var(--card-bg);
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-            border-bottom: 4px solid transparent;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
         }
 
         .service-card:hover {
             transform: translateY(-5px);
-            border-bottom: 4px solid var(--primary-blue);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
-        .icon-box {
+        .icon-wrapper {
             width: 60px;
             height: 60px;
-            background-color: #e3f2fd;
-            color: var(--primary-blue);
+            background-color: #eff6ff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
             margin-bottom: 1.5rem;
         }
 
-        .service-card h3 {
+        .icon-wrapper i {
             font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
+            color: var(--primary-color);
         }
 
-        .service-card p {
-            color: var(--text-grey);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-details li {
-            font-size: 0.9rem;
+        .service-card h2 {
+            color: var(--heading-color);
             margin-bottom: 0.5rem;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
+            font-size: 1.5rem;
         }
 
-        .service-details li i {
-            color: var(--primary-blue);
-            margin-right: 8px;
-            font-size: 0.8rem;
+        .focus-text {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            display: block;
         }
 
-        /* --- WHY US / METRICS SECTION --- */
-        .why-us {
-            padding: 5rem 5%;
-            background-color: var(--white);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
+        .service-list {
+            list-style: none;
+            margin-top: auto; /* Pushes list to fit evenly */
         }
 
-        .why-text {
-            flex: 1;
-            min-width: 300px;
-            padding-right: 2rem;
+        .service-list li {
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.95rem;
         }
 
-        .why-text h2 {
-            font-size: 2rem;
-            color: var(--text-dark);
-            margin-bottom: 1.5rem;
+        .service-list li::before {
+            content: "\f00c"; /* FontAwesome Checkmark */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
         }
 
-        .why-text p {
-            color: var(--text-grey);
-            margin-bottom: 1.5rem;
+        .service-list li strong {
+            color: var(--secondary-color);
+            font-weight: 600;
         }
 
-        .metrics-grid {
-            flex: 1;
-            min-width: 300px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
+        /* Helper for the PR Card description text */
+        .card-description {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
         }
 
-        .metric-card {
-            background-color: var(--primary-blue);
-            color: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .metric-card h3 { font-size: 2.5rem; font-weight: 800; }
-        .metric-card span { font-size: 0.9rem; opacity: 0.9; }
-
-        /* --- FOOTER --- */
-        footer {
-            background-color: #002a52; /* Very Dark Blue */
-            color: var(--white);
-            padding: 3rem 5%;
-            text-align: center;
-        }
-
-        /* Footer Logo Specific: Make it White for visibility */
-        footer .logo img {
-            filter: brightness(0) invert(1);
-        }
-
-        .footer-links {
-            margin: 1.5rem 0;
-        }
-
-        .footer-links a {
-            color: #bdc3c7;
-            margin: 0 10px;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover { color: var(--white); }
-
-        /* --- RESPONSIVE --- */
+        /* --- Responsive Tweaks --- */
         @media (max-width: 768px) {
-            .navbar { flex-direction: column; gap: 1rem; }
-            .nav-links a { margin: 0 10px; }
-            .hero h1 { font-size: 2rem; }
-            .why-us { flex-direction: column; gap: 3rem; }
-            .why-text { padding-right: 0; text-align: center; }
+            header h1 { font-size: 2rem; }
+            .container { padding: 2rem 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">
-            <img src="https://i.ibb.co/MxM2jmWY/creative.png" alt="Cutting Edge Solutions Logo">
-        </div>
-        <div class="nav-links">
-            <a href="#contact" class="btn-nav">Get Started</a>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <h3>CUTTING EDGE SOLUTIONS - SOFTWARE SOLUTIONS</h3>
-        <h1>Transform Your Business with<br>Intelligent Software</h1>
-        <p>We streamline your operations through custom-built digital ecosystems. Stop managing chaos and start managing growth.</p>
-        <a href="#contact" class="btn-cta">Book a Free Consultation</a>
-    </header>
-
-    <section id="services" class="services-section">
-        <div class="section-header">
-            <h2>Our Core Expertise</h2>
-            <p>We don't just write code; we solve complex operational problems.</p>
-        </div>
+    <div class="container">
+        <header>
+            <h1>Our Solutions</h1>
+            <p>Comprehensive technology services designed to streamline your operations, protect your assets, and amplify your message.</p>
+        </header>
 
         <div class="services-grid">
-            
             <div class="service-card">
-                <div class="icon-box"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                <h3>Custom Apps</h3>
-                <p>Off-the-shelf software rarely fits perfectly. We build tailored web and mobile applications designed specifically for your unique workflows.</p>
-                <ul class="service-details">
-                    <li><i class="fa-solid fa-circle-check"></i> iOS & Android Cross-Platform</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Progressive Web Apps (PWA)</li>
-                    <li><i class="fa-solid fa-circle-check"></i> User-Centric UI/UX Design</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Website Design</li>
+                <div class="icon-wrapper"><i class="fa-solid fa-code"></i></div>
+                <h2>Software Solutions</h2>
+                <span class="focus-text">Focus: Streamlining Operations</span>
+                <ul class="service-list">
+                    <li><strong>Custom Apps:</strong> Tailored web & mobile applications.</li>
+                    <li><strong>ERP Systems:</strong> Integrated real-time process management.</li>
+                    <li><strong>Database Mgmt:</strong> Secure architecture & optimization.</li>
                 </ul>
             </div>
 
             <div class="service-card">
-                <div class="icon-box"><i class="fa-solid fa-network-wired"></i></div>
-                <h3>ERP Systems</h3>
-                <p>Eliminate data silos. We integrate your HR, Finance, Sales, and Supply Chain into one unified "Source of Truth" for real-time management.</p>
-                <ul class="service-details">
-                    <li><i class="fa-solid fa-circle-check"></i> Automated Workflow Logic</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Real-time Analytics Dashboard</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Employee & Resource Tracking</li>
+                <div class="icon-wrapper"><i class="fa-solid fa-server"></i></div>
+                <h2>Hardware Solutions</h2>
+                <span class="focus-text">Focus: Physical Infrastructure</span>
+                <ul class="service-list">
+                    <li><strong>Procurement:</strong> Sourcing high-performance gear.</li>
+                    <li><strong>Maintenance:</strong> Routine checks & troubleshooting.</li>
+                    <li><strong>Networking:</strong> Structured cabling & server setups.</li>
                 </ul>
             </div>
 
             <div class="service-card">
-                <div class="icon-box"><i class="fa-solid fa-database"></i></div>
-                <h3>Database Mgmt</h3>
-                <p>Your data is your most valuable asset. We architect secure, scalable databases that ensure your information is always available and safe.</p>
-                <ul class="service-details">
-                    <li><i class="fa-solid fa-circle-check"></i> Cloud Migration (AWS/Azure)</li>
-                    <li><i class="fa-solid fa-circle-check"></i> High-Speed Query Optimization</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Automated Backups & Security</li>
+                <div class="icon-wrapper"><i class="fa-solid fa-video"></i></div>
+                <h2>Media Solutions</h2>
+                <span class="focus-text">Focus: Visual Communication</span>
+                <ul class="service-list">
+                    <li><strong>Live Streaming:</strong> Multi-camera production setups.</li>
+                    <li><strong>AV Production:</strong> Editing, sound, and graphics.</li>
+                    <li><strong>Equipment Rental:</strong> Cameras, lighting & sound systems.</li>
                 </ul>
             </div>
 
-        </div>
-    </section>
+            <div class="service-card">
+                <div class="icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+                <h2>Cyber Security</h2>
+                <span class="focus-text">Focus: Asset Protection</span>
+                <ul class="service-list">
+                    <li><strong>Vulnerability:</strong> Identifying & patching weak points.</li>
+                    <li><strong>Data Privacy:</strong> Encryption & compliance services.</li>
+                    <li><strong>Threat Monitoring:</strong> Real-time attack prevention.</li>
+                </ul>
+            </div>
 
-    <section id="why-us" class="why-us">
-        <div class="why-text">
-            <h2>Why Partner With Us?</h2>
-            <p><strong>We focus on results, not just deliverables.</strong> Our goal is to reduce your operational costs and increase your team's efficiency.</p>
-            <p>We use an Agile development methodology, meaning you get to see progress every step of the way. No black boxes, no hidden costs, just transparent software engineering.</p>
-            <p style="color: var(--primary-blue); font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Scalable solutions that grow with you.</p>
-        </div>
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <h3>99%</h3>
-                <span>Uptime Guarantee</span>
+            <div class="service-card">
+                <div class="icon-wrapper"><i class="fa-solid fa-briefcase"></i></div>
+                <h2>Consultancy</h2>
+                <span class="focus-text">Focus: Strategic Guidance</span>
+                <ul class="service-list">
+                    <li><strong>IT Strategy:</strong> Leveraging tech for business goals.</li>
+                    <li><strong>System Audits:</strong> Efficiency & scalability checks.</li>
+                    <li><strong>Training:</strong> Workshops on software & security.</li>
+                </ul>
             </div>
-            <div class="metric-card"> 
-                <span>Avg. Efficiency Boost</span>
-            </div>
-            <div class="metric-card">
-                <h3>24/7</h3>
-                <span>Support & Monitoring</span>
-            </div>
-            <div class="metric-card">
-                <h3>100+</h3>
-                <span>Projects Delivered</span>
-            </div>
-        </div>
-    </section>
 
-    <footer id="contact">
-        <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
-             <img src="https://i.ibb.co/MxM2jmWY/creative.png" alt="Cutting Edge Solutions Logo">
+            <div class="service-card">
+                <div class="icon-wrapper"><i class="fa-solid fa-bullhorn"></i></div>
+                <h2>PR Solutions</h2>
+                <span class="focus-text">Focus: Brand Visibility</span>
+
+                <p class="card-description">
+                    We're the PR pros you're looking for! 🌟 Our agency brings the fire 🔥 with a menu that packs a punch:
+                </p>
+
+                <ul class="service-list">
+                    <li><strong>Content Creations:</strong> Stories that slay 💥</li>
+                    <li><strong>Graphic Design:</strong> Designs that pop ✨</li>
+                    <li><strong>Video Adverts:</strong> Ads that go viral 🎥</li>
+                </ul>
+
+                <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-color);">
+                    Let's chat about taking your brand to the next level 🚀
+                </p>
+            </div>
+
         </div>
-        <p>Ready to streamline your operations? Let's talk.</p>
-        <div class="footer-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Support</a>
-        </div>
-        <p style="font-size: 0.8rem; opacity: 0.6;">&copy; 2026 SoftSolutions. All rights reserved.</p>
-    </footer>
+    </div>
 
 </body>
 </html>
